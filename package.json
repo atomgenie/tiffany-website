@@ -12,7 +12,8 @@
     "verify": "npm run check && npm run lint && npm run build",
     "new-project": "node scripts/new-project.mjs",
     "add-media": "node scripts/add-media.mjs",
-    "build:static": "STATIC_EXPORT=1 next build && node scripts/export-static.mjs"
+    "build:static": "STATIC_EXPORT=1 next build && node scripts/export-static.mjs",
+    "check-ui": "node scripts/check-ui.mjs"
   },
   "dependencies": {
     "next": "16.4.6",

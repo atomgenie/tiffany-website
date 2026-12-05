@@ -27,9 +27,13 @@ Tiffany edits content herself through [Adorable](https://github.com/atomgenie/ad
 shows a live preview and opens a PR. It ignores this file and `.claude/`, and reads instead:
 
 - `adorable.toml`: sandbox setup (`scripts/sandbox-setup.sh`: git-lfs + `git lfs pull`, libheif/ffmpeg/Ghostscript for `add-media`, `npm ci`) and dev server (port 4173).
-- `.adorable/AGENTS.md`: scope and guardrails. Content-only edits; design, code, slugs and anything risky are answered with "demande à Tâm".
+- `.adorable/AGENTS.md`: scope and guardrails. Content edits and small look changes; redesigns, new components, code, slugs and anything risky are answered with "demande à Tâm".
 - `.adorable/skills/edit-content/SKILL.md`: a simplified copy of `.claude/skills/edit-content/SKILL.md` (uploads in `.adorable/uploads/`, no code recipes).
   **When you change block types, fields, scripts or recipes, update both skills.**
+- `.adorable/skills/edit-look/SKILL.md`: small look changes in `globals.css` (palette tokens only) and texts/elements of `page.tsx`, `projets/[slug]/page.tsx`, `not-found.tsx`, `SiteChrome.tsx`.
+  It maps what Tiffany sees to files and CSS classes: **when you rename classes, move markup or add tokens, update it.**
+- `scripts/check-ui.mjs` (`npm run check-ui`): its safety net. Fails if a file outside Adorable's list changed (keep `ALLOWED` in sync with `.adorable/AGENTS.md`),
+  if `globals.css` has an unclosed/extra `}` or a raw color outside `:root`, or if the running preview (`PREVIEW_URL`, default port 4173) answers an error for any page.
 
 `next.config.ts` allows the preview's origin (`allowedDevOrigins`) so `next dev` serves it.
 
@@ -94,6 +98,7 @@ npm run dev                       # dev server, http://localhost:3000
 npm run check                     # validate content (fast, run after every content edit)
 npm run verify                    # check + lint + build: must pass before committing
 npm run typecheck                 # route types + tsc, no build (used by Adorable's editor)
+npm run check-ui                  # Adorable's look-change checks (needs the dev server; PREVIEW_URL=http://localhost:3000 locally)
 npm run add-media -- <slug> <files>…
 npm run new-project -- <slug> "Nom" [--after <other-slug>]
 docker compose up -d --build      # production (never Vercel)
