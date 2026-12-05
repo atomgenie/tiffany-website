@@ -21,6 +21,18 @@ These edits only touch JSON, media files and `src/lib/site.ts`. They need no Rea
 
 Never type image sizes by hand, never reuse a media file name for a new image, and fix every `ERROR` from `npm run check`.
 
+## Adorable (editing by Tiffany)
+
+Tiffany edits content herself through [Adorable](https://github.com/atomgenie/adorable): a smaller model runs in a Linux sandbox,
+shows a live preview and opens a PR. It ignores this file and `.claude/`, and reads instead:
+
+- `adorable.toml`: sandbox setup (`scripts/sandbox-setup.sh`: git-lfs + `git lfs pull`, libheif/ffmpeg/Ghostscript for `add-media`, `npm ci`) and dev server (port 4173).
+- `.adorable/AGENTS.md`: scope and guardrails. Content-only edits; design, code, slugs and anything risky are answered with "demande à Tâm".
+- `.adorable/skills/edit-content/SKILL.md`: a simplified copy of `.claude/skills/edit-content/SKILL.md` (uploads in `.adorable/uploads/`, no code recipes).
+  **When you change block types, fields, scripts or recipes, update both skills.**
+
+`next.config.ts` allows the preview's origin (`allowedDevOrigins`) so `next dev` serves it.
+
 ## How it works
 
 - Content is static, in the repo; all pages are prerendered.
@@ -81,6 +93,7 @@ Pages are `out/projets/<slug>.html`: the web server must map `/projets/x` to `x.
 npm run dev                       # dev server, http://localhost:3000
 npm run check                     # validate content (fast, run after every content edit)
 npm run verify                    # check + lint + build: must pass before committing
+npm run typecheck                 # route types + tsc, no build (used by Adorable's editor)
 npm run add-media -- <slug> <files>…
 npm run new-project -- <slug> "Nom" [--after <other-slug>]
 docker compose up -d --build      # production (never Vercel)

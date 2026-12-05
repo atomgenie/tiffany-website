@@ -1,0 +1,11 @@
+# Adorable (https://github.com/atomgenie/adorable): lets Tiffany edit the content from a browser.
+# Its editor follows .adorable/AGENTS.md and .adorable/skills/, not the root AGENTS.md.
+
+# Installs git-lfs (media), add-media's tools and the npm dependencies. Runs once per new sandbox.
+install_cmd = "sh scripts/sandbox-setup.sh"
+dev_cmd = "NEXT_TELEMETRY_DISABLED=1 npm run dev -- -H 0.0.0.0 -p 4173"
+preview_port = 4173
+# Media goes through `npm run add-media`, which writes to public/projets/<slug>/.
+upload_dir = "public/projets"
+prompts_file = ".adorable/AGENTS.md"
+skills_dir = ".adorable/skills"

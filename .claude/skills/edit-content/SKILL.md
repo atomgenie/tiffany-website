@@ -15,6 +15,7 @@ The site is the source of truth: there is no CMS. Content edits only touch JSON 
 3. Never replace a media file under the same name: optimized images are cached by URL. `add-media` always picks a new name.
 4. A project's `slug` = its file name = its URL `/projets/<slug>` = its media folder `public/projets/<slug>/`.
 5. After every change, run `npm run check` and fix every `ERROR` it prints. Then run `npm run verify` (check + lint + build) before committing.
+6. `.adorable/skills/edit-content/SKILL.md` is a simplified copy of this skill for Adorable's editor: when blocks, fields or recipes change, update it too.
 
 ## Where things are
 

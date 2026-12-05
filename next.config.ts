@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: false,
   // Silence the lockfile-detection warning when a parent folder has its own package-lock.json.
   turbopack: { root: process.cwd() },
+  // Adorable's live preview proxies `next dev` from its own domain; without this, dev assets and HMR are blocked.
+  allowedDevOrigins: ["adorable.tamtanguy.fr", "**.adorable.tamtanguy.fr"],
   images: {
     // WebP only: ~6× faster to encode than AVIF on first request, for similar sizes at this quality.
     formats: ["image/webp"],

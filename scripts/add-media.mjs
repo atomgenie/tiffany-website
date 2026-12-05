@@ -75,10 +75,17 @@ for (const input of inputs) {
     let source = input;
     let tmp;
     if ([".heic", ".heif"].includes(ext)) {
-      // sharp's prebuilt binaries can't read HEIC; macOS sips can.
+      // sharp's prebuilt binaries can't read HEIC; macOS sips can, and libheif's heif-dec on Linux.
+      const decoder = ["sips", "heif-dec", "heif-convert"].find(has);
+      if (!decoder) {
+        console.error(`${input}: can't read HEIC here; install libheif (heif-dec) or export the photo as JPG.`);
+        process.exitCode = 1;
+        continue;
+      }
       tmp = await mkdtemp(path.join(tmpdir(), "add-media-"));
       source = path.join(tmp, "in.jpg");
-      execFileSync("sips", ["-s", "format", "jpeg", input, "--out", source], { stdio: "ignore" });
+      const args = decoder === "sips" ? ["-s", "format", "jpeg", input, "--out", source] : [input, source];
+      execFileSync(decoder, args, { stdio: "ignore" });
     }
     if (ext === ".gif") {
       await copyFile(source, out); // keep the animation
