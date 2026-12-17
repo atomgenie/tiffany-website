@@ -67,8 +67,8 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 - The design ("Bleu de travail") follows her own CV and PDF portfolio.
 - Plain CSS in `src/app/globals.css`. No Tailwind. Content blocks use `block-*` classes; site chrome uses plain names.
-- Identity sampled from her PDFs: `--ink` #00309C (ultramarine), `--lime` #A3B23F, `--lime-pale` #D3E2A5, lots of white. `--keyword` is a darker lime for readable green text. Light + dark via `prefers-color-scheme`. Reuse tokens; don't add raw colors.
-- Fonts: Federo (titles) and Saira (text) via `next/font/google`, web stand-ins for her licensed Frastha and Eurostile.
+- Identity: `--ink` #00309C (ultramarine: project pages, top bar, "Projet suivant" band), `--ink-home` #0329A6 (brighter blue of the home hero: `.hero` sets `--ink: var(--ink-home)`; the home `viewport.themeColor` in `page.tsx` matches it), `--lime` #A2B524 (vivid green: green text, stickers, buttons, waves; `--keyword` = `--lime`), `--lime-pale` #D3E2A5 (only the project list hover tint), lots of white. Light + dark via `prefers-color-scheme`. Reuse tokens; don't add raw colors.
+- Fonts: Coming Soon (titles, bold: single weight, so `font-weight: 700` + `-webkit-text-stroke: var(--display-stroke)` on every `--font-display` rule, except the home name `.hero h1`, kept regular) and Saira (text, stand-in for her licensed Eurostile) via `next/font/google`.
 - Motifs from the PDFs: titles ending with a full stop, contour lines (`Rings.tsx`, deterministic SVG), pale-green pastille/sticker, 01–17 margin index, green wavy dividers, giant cropped initial cut by the blue "Projet suivant" band.
 - Check visual changes in a browser in both themes and at ~390px width.
 

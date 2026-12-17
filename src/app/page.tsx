@@ -1,3 +1,4 @@
+import type { Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Fragment } from "react";
@@ -6,6 +7,9 @@ import { Rings } from "@/components/Rings";
 import { SiteHeader } from "@/components/SiteChrome";
 import { projects } from "@/lib/projects";
 import { contacts, documents, intro, portrait } from "@/lib/site";
+
+// Matches the hero's brighter blue (--ink-home); project pages keep the root layout's --ink.
+export const viewport: Viewport = { themeColor: "#0329a6" };
 
 /** Bolds "médiation" in the intro sentence, like the green keywords of the PDFs. */
 function Intro({ text }: { text: string }) {

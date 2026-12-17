@@ -19,7 +19,7 @@ Not small (send it to Tâm, see `.adorable/AGENTS.md`):
 - It needs more than about **20 changed lines**, a new file, or a file not listed below.
 - A new kind of element (carousel, menu that opens, filter, form, map, new animation), anything that reacts to clicks
   other than a link, or a redesign ("refais la page d’accueil", "change tout le style").
-- New fonts, a color **outside the palette**, or changing the identity colors `--ink`, `--lime`, `--lime-pale`.
+- New fonts, a color **outside the palette**, or changing the identity colors `--ink`, `--ink-home`, `--lime`, `--lime-pale`, or the title font and its bold (`--display-stroke`).
 - The project strip’s behaviour, the content blocks’ HTML, the browser tab title, the share image, the page addresses.
 
 ## Where things are
@@ -50,16 +50,17 @@ The name "Tran Tiffany." is written 3 times: top bar and footer (`SiteChrome.tsx
 
 ## The palette (color tokens)
 
-Colors are **tokens**: write `var(--keyword)`, never `#6a7812`, `rgb(…)` or a color name. Tokens switch by themselves in dark mode.
+Colors are **tokens**: write `var(--keyword)`, never `#a2b524`, `rgb(…)` or a color name. Tokens switch by themselves in dark mode.
 
 | Token | Use |
 | --- | --- |
 | `--ink` | ultramarine blue: blue bands, buttons on white. Not for text on the page (unreadable in dark mode): use `--heading` |
+| `--ink-home` | brighter blue of the home page's big blue area (`.hero` uses it as its `--ink`); project pages keep `--ink` |
 | `--heading` | titles on the page (blue, pale blue in dark mode) |
 | `--text` / `--muted` | normal text / secondary text (grey) |
 | `--keyword` | green text on the page (the bold keywords) |
-| `--lime` | bright green: lines, dots, waves. Too pale for text on white |
-| `--lime-pale` | pale green: stickers, buttons, green text **on blue** |
+| `--lime` | vivid green: green text **on blue**, stickers, green buttons, lines, dots, waves |
+| `--lime-pale` | pale green: only the light tint when hovering the project list |
 | `--on-ink` | white, on blue |
 | `--paper` / `--paper-alt` | page background / slightly tinted background |
 | `--line` | thin separator lines |
@@ -68,7 +69,7 @@ Other values: `--gutter` (page side margin), `--content-width` (width of the tex
 `--column-gap` (space between side-by-side columns).
 Tiffany may ask to adjust a token (e.g. "le vert du texte un peu plus foncé"): change its value in the first `:root { … }`
 (light mode), and in the `@media (prefers-color-scheme: dark)` one too if it is listed there and she means dark mode.
-Never `--ink`, `--lime`, `--lime-pale` (send to Tâm).
+Never `--ink`, `--ink-home`, `--lime`, `--lime-pale` (send to Tâm). `--keyword` is the same green as `--lime`.
 
 ## Recipes
 
@@ -86,7 +87,7 @@ Before editing, **copy the exact lines you change** in your notes, so you can pu
 ### Change a color
 
 Replace the value with another token from the palette: `color: var(--heading);` → `color: var(--keyword);`.
-On the blue bands (top bar, home, footer, "Projet suivant"), use `--on-ink` or `--lime-pale`. Elsewhere, `--heading`, `--text`,
+On the blue bands (top bar, home, footer, "Projet suivant"), use `--on-ink` or `--lime`. Elsewhere, `--heading`, `--text`,
 `--muted`, `--keyword`. Only exception: the translucent whites `rgba(255, 255, 255, 0.3)` of the contour lines and lines on blue.
 
 ### Only on phones (or only on computers)
@@ -146,7 +147,7 @@ Copy an existing element and change its text and link:
 ```
 
 - Link to a page of the site: `<Link href="/projets/museum">Museum</Link>` (no `target`).
-- Classes for buttons: `pill` (outlined), `pill pill-lime` (pale green), `pill pill-solid` (white, on blue).
+- Classes for buttons: `pill` (outlined), `pill pill-lime` (green), `pill pill-solid` (white, on blue).
 - A new contact belongs in `contacts` (skill `edit-content`), not here: it then appears in "À propos" and the footer.
 
 ### Contour lines

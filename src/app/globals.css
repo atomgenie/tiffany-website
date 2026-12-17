@@ -8,7 +8,8 @@
   /* Identity, sampled from the CV / portfolio PDFs. */
   --ink: #00309c;
   --ink-deep: #00267d;
-  --lime: #a3b23f;
+  --ink-home: #0329a6; /* brighter blue of the home page hero; project pages keep --ink */
+  --lime: #a2b524;
   --lime-pale: #d3e2a5;
 
   /* Surfaces and text. */
@@ -17,7 +18,7 @@
   --text: #3c3c3c;
   --muted: #6b6b70;
   --heading: var(--ink);
-  --keyword: #6a7812; /* darker lime: green keywords stay readable on white */
+  --keyword: var(--lime);
   --line: rgba(0, 48, 156, 0.14);
   --on-ink: #ffffff;
   --placeholder: #e9edf7;
@@ -45,7 +46,9 @@
   --bg-pink: #f9eaf2;
   --bg-red: #fbe9e7;
 
-  --font-display: var(--font-federo), "Federo", serif;
+  --font-display: var(--font-coming-soon), "Coming Soon", cursive;
+  /* Coming Soon has a single weight: the synthesized bold is faint, a thin outline makes titles clearly bold. */
+  --display-stroke: 0.025em;
   --font-sans: var(--font-saira), "Saira", ui-sans-serif, system-ui, sans-serif;
 
   --gutter: clamp(20px, 4vw, 48px);
@@ -66,7 +69,6 @@
     --text: #e4e7f1;
     --muted: #a6acc4;
     --heading: #c9d4ff;
-    --keyword: #c6d77a;
     --line: rgba(201, 212, 255, 0.16);
     --placeholder: #16224d;
 
@@ -144,7 +146,8 @@ svg {
 
 .display {
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1;
 }
 
@@ -169,8 +172,8 @@ svg {
 }
 
 .pill-lime {
-  border-color: var(--lime-pale);
-  background: var(--lime-pale);
+  border-color: var(--lime);
+  background: var(--lime);
   color: var(--ink);
 }
 
@@ -189,9 +192,11 @@ a.pill:hover {
   width: 128px;
   height: 128px;
   border-radius: 50%;
-  background: var(--lime-pale);
+  background: var(--lime);
   color: var(--ink);
   font-family: var(--font-display);
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   font-size: 19px;
   line-height: 1.05;
   text-align: center;
@@ -215,7 +220,7 @@ a.pill:hover {
 
 .wave {
   height: 8px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23a3b23f' stroke-width='1.6'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23a2b524' stroke-width='1.6'/%3E%3C/svg%3E")
     repeat-x;
 }
 
@@ -246,6 +251,8 @@ a.pill:hover {
 
 .site-brand {
   font-family: var(--font-display);
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   font-size: 23px;
   text-decoration: none;
   white-space: nowrap;
@@ -276,6 +283,7 @@ a.pill:hover {
 /* ---------- home: hero */
 
 .hero {
+  --ink: var(--ink-home);
   position: relative;
   overflow: hidden;
   background: var(--ink);
@@ -302,13 +310,13 @@ a.pill:hover {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(76px, 15vw, 190px);
-  font-weight: 400;
+  font-weight: 400; /* the only title kept regular, not bold */
   line-height: 0.9;
 }
 
 .hero h1 span {
   display: block;
-  color: var(--lime-pale);
+  color: var(--lime);
 }
 
 .hero-lede {
@@ -319,7 +327,7 @@ a.pill:hover {
 }
 
 .hero-lede strong {
-  color: var(--lime-pale);
+  color: var(--lime);
 }
 
 .hero-actions {
@@ -395,7 +403,8 @@ a.pill:hover {
 .strip-label b {
   margin-right: 6px;
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
 }
 
 .strip-controls {
@@ -440,7 +449,8 @@ a.pill:hover {
   color: var(--heading);
   font-family: var(--font-display);
   font-size: clamp(40px, 6vw, 64px);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1;
 }
 
@@ -469,6 +479,8 @@ a.pill:hover {
 .index-number {
   color: var(--heading);
   font-family: var(--font-display);
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   font-size: 30px;
   line-height: 1;
 }
@@ -505,7 +517,7 @@ a.pill:hover {
   overflow: hidden;
   border-radius: 50%;
   /* The portrait is a cut-out PNG: sit it on a pastille. */
-  background: var(--lime-pale);
+  background: var(--lime);
 }
 
 .about-portrait img {
@@ -588,7 +600,8 @@ a.pill:hover {
   margin: 0;
   font-family: var(--font-display);
   font-size: clamp(40px, 7vw, 72px);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1;
 }
 
@@ -673,7 +686,7 @@ a.pill:hover {
   height: 10px;
   margin-top: -5px;
   border-radius: 50%;
-  background: var(--lime-pale);
+  background: var(--lime);
 }
 
 .project-main {
@@ -704,7 +717,8 @@ a.pill:hover {
   color: var(--heading);
   font-family: var(--font-display);
   font-size: clamp(48px, 8vw, 92px);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1;
 }
 
@@ -761,6 +775,8 @@ a.pill:hover {
   margin-left: clamp(0px, 18vw, 260px);
   color: var(--ink);
   font-family: var(--font-display);
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 0.85;
 }
 
@@ -793,7 +809,7 @@ a.pill:hover {
 
 .next-label {
   position: relative;
-  color: var(--lime-pale);
+  color: var(--lime);
   font-size: 14px;
   font-weight: 600;
 }
@@ -803,13 +819,15 @@ a.pill:hover {
   display: block;
   margin-top: 8px;
   font-family: var(--font-display);
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   font-size: clamp(44px, 7vw, 74px);
   line-height: 1;
 }
 
 .next-name b {
   margin-right: 14px;
-  color: var(--lime-pale);
+  color: var(--lime);
   font-size: 0.45em;
   font-weight: 400;
   vertical-align: 0.9em;
@@ -855,7 +873,8 @@ a.pill:hover {
   color: var(--heading);
   font-family: var(--font-display);
   font-size: clamp(48px, 8vw, 92px);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1;
 }
 
@@ -930,7 +949,8 @@ a.pill:hover {
   padding: 0 var(--inset);
   color: var(--heading);
   font-family: var(--font-display);
-  font-weight: 400;
+  font-weight: 700;
+  -webkit-text-stroke: var(--display-stroke) currentColor;
   line-height: 1.1;
 }
 
@@ -986,7 +1006,7 @@ a.pill:hover {
   height: 8px;
   margin: 28px 0;
   border: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23a3b23f' stroke-width='1.6'/%3E%3C/svg%3E")
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 4 Q6 0 12 4 T24 4' fill='none' stroke='%23a2b524' stroke-width='1.6'/%3E%3C/svg%3E")
     repeat-x;
   background-size: 24px 8px;
   width: 140px;
