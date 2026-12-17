@@ -35,7 +35,7 @@ export default function Home() {
         <div className="hero-body">
           <div>
             <h1>
-              Tran <span>Tiffany.</span>
+              Tran <span>Tiffany</span>
             </h1>
             <p className="hero-lede">
               <Intro text={intro} />

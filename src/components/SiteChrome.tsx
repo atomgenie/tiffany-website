@@ -7,9 +7,6 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
   return (
     <header className={`site-header${home ? " site-header-home" : ""}`}>
       {home ? null : <Rings className="rings" rings={9} seed={11} />}
-      <Link href="/" className="site-brand">
-        Tran Tiffany.
-      </Link>
       <nav className="site-nav" aria-label="Navigation principale">
         <Link href="/#projets">Projets</Link>
         <Link href="/#a-propos" className="site-nav-secondary">
@@ -27,7 +24,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" id="contact">
       <Rings className="rings" rings={10} seed={5} />
-      <p className="site-footer-name">Tran Tiffany.</p>
+      <p className="site-footer-name">Contact</p>
       <div className="site-footer-links">
         {contacts
           .filter((c) => c.href)

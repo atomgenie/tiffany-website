@@ -3,10 +3,10 @@ import type { Media } from "@/lib/content";
 /** Public origin of the site, used for absolute URLs (Open Graph, llms.txt). Read at build time. */
 export const siteUrl = (process.env.SITE_URL ?? "https://tiffany.tamtanguy.fr").replace(/\/$/, "");
 
-export const siteDescription = "Tiffany Tran, designer d’objets spécialisée en médiation (Toulouse).";
+export const siteDescription = "Tiffany Tran, designer d’objets spécialisée dans le domaine de la médiation (Toulouse).";
 
 /** Intro sentence (hero and À propos). The word "médiation" is shown as a green keyword. */
-export const intro = "Bonjour, je suis Tiffany Tran, designer d’objets spécialisée en médiation (Toulouse).";
+export const intro = "Bonjour, je suis Tiffany Tran, designer d’objets spécialisée dans le domaine de la médiation (Toulouse).";
 
 /** Cut-out portrait (À propos, favicon) and the default Open Graph image, in public/images/. */
 export const portrait: Media = { src: "/images/portrait.png", width: 1800, height: 2400 };
