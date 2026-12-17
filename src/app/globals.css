@@ -256,6 +256,7 @@ a.pill:hover {
   display: flex;
   align-items: center;
   gap: clamp(12px, 2.5vw, 28px);
+  margin-left: auto;
 }
 
 .site-nav a:not(.pill) {
@@ -283,7 +284,7 @@ a.pill:hover {
 
 .hero > .rings {
   right: -6vw;
-  top: 20px;
+  top: -260px;
   width: min(820px, 80vw);
   color: rgba(255, 255, 255, 0.3);
 }
@@ -329,7 +330,9 @@ a.pill:hover {
 }
 
 .hero .sticker {
-  margin: 0 clamp(0px, 6vw, 120px) 40px 0;
+  position: absolute;
+  right: calc(0.718 * min(820px, 80vw) - 6vw - 64px);
+  top: calc(0.69 * min(820px, 80vw) - 260px - 64px - 128px);
 }
 
 /* project strip */
@@ -565,6 +568,7 @@ a.pill:hover {
 /* ---------- footer */
 
 .site-footer {
+  display: none;
   position: relative;
   overflow: hidden;
   padding: 48px var(--gutter) 28px;
@@ -574,7 +578,7 @@ a.pill:hover {
 
 .site-footer .rings {
   right: -80px;
-  bottom: -160px;
+  bottom: -260px;
   width: 640px;
   color: rgba(255, 255, 255, 0.2);
 }
@@ -1183,6 +1187,10 @@ a.pill:hover {
 }
 
 @media (max-width: 640px) {
+  .hero > .rings {
+    top: -140px;
+  }
+
   .site-nav .site-nav-secondary {
     display: none;
   }

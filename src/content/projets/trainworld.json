@@ -78,7 +78,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Installation finale"]]}]
     },
     {
@@ -89,7 +89,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Fichier d’impression"]]}]
     },
     {
@@ -130,7 +130,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["3D de la manipulation"]]}]
     },
     {"type": "divider"},
@@ -174,7 +174,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Installation finale"]]}]
     },
     {
@@ -250,7 +250,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Plans techniques pour des ferronneries"]]}]
     },
     {
@@ -305,7 +305,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Prototype du pantographe"]]}]
     },
     {"type": "divider"},
@@ -327,7 +327,7 @@
         {
           "type": "callout",
           "color": "blue_background",
-          "icon": "/icons/forward_gray.svg",
+          "icon": "→",
           "children": [{"type": "text", "rich": [["Réalisation 3D de la roue avec un fonctionnement en pochoir."]]}]
         }
       ]
@@ -373,7 +373,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Prototype de la roue découpée chez le menuisier."]]}]
     },
     {"type": "divider"},
@@ -513,7 +513,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [
         {
           "type": "text",
@@ -612,7 +612,7 @@
     {
       "type": "callout",
       "color": "blue_background",
-      "icon": "/icons/forward_gray.svg",
+      "icon": "→",
       "children": [{"type": "text", "rich": [["Scénario d’usage"]]}]
     },
     {"type": "text"}
