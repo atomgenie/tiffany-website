@@ -1,0 +1,6 @@
+# Scripts Marecage runs for this repository (`marecage help repos`).
+[scripts]
+setup = "./scripts/with-node.sh ./scripts/setup-worktree.sh"
+
+# Next.js takes the next free port when 3000 is busy, so several worktrees can run at once.
+run = "./scripts/with-node.sh npm run dev"
